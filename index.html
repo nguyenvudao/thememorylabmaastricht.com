@@ -1159,7 +1159,7 @@
       { y1: '#d3b6e8', y2: '#ab8cc9', y3: '#faf4ff', petal: '#f3cf73', bud: '#8fb385' },
       { y1: '#f6b48f', y2: '#dd8f66', y3: '#fff3ec', petal: '#fffaf4', bud: '#8fb385' },
     ];
-    const RAIN_DROPS = ['🍜', '🍜', '🍜', '🌶️', '🥢', '🌿', '🍋'];
+    const RAIN_DROPS = ['🍜', '🍜', '🍜', '🍜', '🍜', '🍜', '🍜', '🍜', '🌶️', '🥢', '🌿', '🍋'];
     const PUNS = [
       'pho real?', '1000 bowls pls', 'soup-er model', 'no pho, no life',
       'Nga Ngo or nothing', 'you had me at pho', 'pho-get about it', 'slurp life',
@@ -2129,7 +2129,7 @@
         wall.classList.remove('cheer');
         void wall.offsetWidth;
         wall.classList.add('cheer');
-        phoRain(16);
+        phoRain(100);
         showToast('Wall complete! Tap DOWNLOAD for your print 🍜');
       }
       celebrated = complete;
@@ -2332,7 +2332,7 @@
       scheduleSave();
     }
 
-    function phoRain(count = 22) {
+    function phoRain(count = 100) {
       for (let i = 0; i < count; i += 1) {
         const drop = document.createElement('span');
         drop.className = 'rain';
@@ -2346,6 +2346,27 @@
         drop.addEventListener('animationend', () => drop.remove());
         setTimeout(() => drop.remove(), 7000);
       }
+    }
+
+    function phoStorm() {
+      phoRain();
+      const layers = document.querySelectorAll('.toolbar, .desk-tools, .camera-zone, .desk, .stage');
+      layers.forEach((layer) => {
+        layer.animate(
+          [
+            { transform: 'translate(0, 0) rotate(0)' },
+            { transform: 'translate(-30px, 18px) rotate(-1.4deg)' },
+            { transform: 'translate(28px, -18px) rotate(1.3deg)' },
+            { transform: 'translate(-26px, -14px) rotate(-1.2deg)' },
+            { transform: 'translate(24px, 16px) rotate(1.1deg)' },
+            { transform: 'translate(-20px, 10px) rotate(-1deg)' },
+            { transform: 'translate(16px, -12px) rotate(0.8deg)' },
+            { transform: 'translate(-10px, 7px) rotate(-0.5deg)' },
+            { transform: 'translate(0, 0) rotate(0)' },
+          ],
+          { duration: 1000, easing: 'linear' }
+        );
+      });
     }
 
     function openZoom(el) {
@@ -2448,7 +2469,7 @@
       typedWord = (typedWord + event.key.toLowerCase()).slice(-3);
       if (typedWord !== 'pho') return;
       typedWord = '';
-      phoRain();
+      phoStorm();
     });
     document.addEventListener('dragenter', (event) => {
       if (!Array.from(event.dataTransfer?.types || []).includes('Files')) return;
