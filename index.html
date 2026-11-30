@@ -924,6 +924,14 @@
       to { transform: translateY(118vh) rotate(260deg); }
     }
 
+    .storm-shard {
+      position: fixed;
+      z-index: 9600;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .storm-shard * { pointer-events: none; }
+
     .zoom {
       position: fixed;
       inset: 0;
@@ -1160,7 +1168,7 @@
       { y1: '#d3b6e8', y2: '#ab8cc9', y3: '#faf4ff', petal: '#f3cf73', bud: '#8fb385' },
       { y1: '#f6b48f', y2: '#dd8f66', y3: '#fff3ec', petal: '#fffaf4', bud: '#8fb385' },
     ];
-    const RAIN_DROPS = ['🍜', '🍜', '🍜', '🍜', '🍜', '🍜', '🍜', '🍜', '🌶️', '🥢', '🌿', '🍋'];
+    const RAIN_DROPS = ['🍜', '🍜', '🍜', '🍜', '🍲', '🍲', '🥢', '🌶️', '🌿', '🍋', '🥟', '🍤', '🥠', '🧋', '🍡', '📸', '✨', '🎉', '❤️', '🧧'];
     const PUNS = [
       'pho real?', '1000 bowls pls', 'soup-er model', 'no pho, no life',
       'Nga Ngo or nothing', 'you had me at pho', 'pho-get about it', 'slurp life',
@@ -1173,6 +1181,7 @@
 
     const developAnimations = new WeakMap();
     const stormAnimations = new Set();
+    const stormShards = new Set();
     let rainBatch = null;
     let stormTimer = 0;
     let stormRun = 0;
@@ -1669,8 +1678,12 @@
       countdownEl.textContent = '';
     }
 
+    function deskCards() {
+      return Array.from(document.querySelectorAll('.polaroid')).filter((card) => !card.closest('.storm-shard'));
+    }
+
     function printTotal() {
-      return document.querySelectorAll('.polaroid').length;
+      return deskCards().length;
     }
 
     function deskFull() {
@@ -2036,7 +2049,7 @@
     function saveState() {
       if (restoring) return;
       try {
-        const cards = Array.from(document.querySelectorAll('.polaroid')).map(serializeCard);
+        const cards = deskCards().map(serializeCard);
         const yarns = frames.map((frame) => frame.getAttribute('style') || '');
         sessionStorage.setItem(STORE_KEY, JSON.stringify({ cards, yarns }));
       } catch {
@@ -2101,7 +2114,7 @@
     }
 
     function resetDesk() {
-      const cards = Array.from(document.querySelectorAll('.polaroid'));
+      const cards = deskCards();
       if (!cards.length) return;
       resetSnapshot = cards.map((card) => {
         const frame = card.closest('.frame');
@@ -2374,6 +2387,11 @@
       batch.timer = setTimeout(() => clearRainBatch(batch), 10000);
     }
 
+    function clearStormShards() {
+      stormShards.forEach((shard) => shard.remove());
+      stormShards.clear();
+    }
+
     function stopStormMotion() {
       stormRun += 1;
       clearTimeout(stormTimer);
@@ -2381,6 +2399,7 @@
       const animations = Array.from(stormAnimations);
       stormAnimations.clear();
       animations.forEach((animation) => animation.cancel());
+      clearStormShards();
       document.documentElement.classList.remove('pho-storm');
       if (!stormScroll) return;
       const position = stormScroll;
@@ -2389,19 +2408,26 @@
     }
 
     function stormAnimation(element, keyframes, { duration, delay = 0, easing = 'ease-in-out', iterations = 1, composite = 'replace' }) {
-      if (!element) return;
+      if (!element) return null;
       const animation = element.animate(keyframes, { duration, delay, easing, iterations, composite, fill: 'none' });
       stormAnimations.add(animation);
       const cleanup = () => stormAnimations.delete(animation);
       animation.onfinish = cleanup;
       animation.oncancel = cleanup;
+      return animation;
+    }
+
+    function stormFall(x, y) {
+      const maxX = window.innerWidth * 0.18;
+      const maxY = window.innerHeight * 0.7;
+      return {
+        fallX: Math.max(-maxX, Math.min(maxX, x)),
+        fallY: Math.min(maxY, y),
+      };
     }
 
     function quakePiece(element, { x, y, spin, delay, duration = 3300, composite = 'replace' }) {
-      const maxX = window.innerWidth * 0.18;
-      const maxY = window.innerHeight * 0.7;
-      const fallX = Math.max(-maxX, Math.min(maxX, x));
-      const fallY = Math.min(maxY, y);
+      const { fallX, fallY } = stormFall(x, y);
       stormAnimation(element, [
         { translate: '0px 0px', rotate: '0deg', offset: 0 },
         { translate: `${fallX * 0.12}px -14px`, rotate: `${-spin * 0.04}deg`, offset: 0.1 },
@@ -2412,6 +2438,151 @@
         { translate: `${fallX * 0.3}px ${fallY * 0.3}px`, rotate: `${spin * 0.22}deg`, offset: 0.9 },
         { translate: '0px 0px', rotate: '0deg', offset: 1 },
       ], { duration, delay, composite });
+    }
+
+    const SHARD_CLIPS = [
+      'polygon(47% 52%, 0% 0%, 34% 0%, 66% 0%)',
+      'polygon(47% 52%, 66% 0%, 100% 0%, 100% 48%)',
+      'polygon(47% 52%, 100% 48%, 100% 100%, 60% 100%)',
+      'polygon(47% 52%, 60% 100%, 18% 100%, 0% 100%)',
+      'polygon(47% 52%, 0% 100%, 0% 50%, 0% 0%)',
+    ];
+    const SHARD_FLIGHT = [
+      { x: -0.7, y: -0.55, spin: -14 },
+      { x: 0.55, y: -0.7, spin: 11 },
+      { x: 0.8, y: 0.5, spin: -9 },
+      { x: -0.35, y: 0.85, spin: 15 },
+      { x: -0.85, y: 0.35, spin: -12 },
+    ];
+    const SHATTER_QUAKE_SELECTORS = new Set([
+      '.brand',
+      '.sale h1',
+      '.sale .price',
+      '.sale .dutch',
+      '.hint',
+      '.camera-extras',
+      '.cta',
+      '.print-count',
+    ]);
+
+    function stripStormClone(node) {
+      if (node.nodeType !== 1) return;
+      node.removeAttribute('id');
+      node.removeAttribute('tabindex');
+      node.removeAttribute('contenteditable');
+      node.removeAttribute('role');
+      if (node.matches('a, area')) node.removeAttribute('href');
+      if (node.matches('button, input, select, textarea, option')) {
+        node.setAttribute('disabled', '');
+        node.setAttribute('tabindex', '-1');
+      }
+    }
+
+    function shatterPiece(element, { x, y, spin, delay, duration = 3300 }) {
+      if (!element) return;
+      const rect = element.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      const style = getComputedStyle(element);
+      const sale = element.closest('.sale');
+      const isSaleChild = Boolean(sale) && element !== sale && element.parentElement === sale;
+      const { fallX, fallY } = stormFall(x, y);
+      const spreadX = Math.min(240, Math.max(60, rect.width * 0.65));
+      const spreadY = Math.min(220, Math.max(60, rect.height * 0.8));
+      const baseOpacity = parseFloat(style.opacity);
+      const visibleOpacity = Number.isFinite(baseOpacity) ? baseOpacity : 1;
+
+      stormAnimation(element, [
+        { opacity: visibleOpacity, offset: 0 },
+        { opacity: visibleOpacity, offset: 0.6 },
+        { opacity: 0, offset: 0.62 },
+        { opacity: 0, offset: 0.94 },
+        { opacity: visibleOpacity, offset: 1 },
+      ], { duration, delay, composite: 'replace', easing: 'linear' });
+
+      const fragment = document.createDocumentFragment();
+      SHARD_CLIPS.forEach((clip, index) => {
+        const shard = document.createElement('div');
+        shard.className = 'storm-shard';
+        shard.setAttribute('aria-hidden', 'true');
+        shard.inert = true;
+        shard.style.left = `${rect.left}px`;
+        shard.style.top = `${rect.top}px`;
+        shard.style.width = `${rect.width}px`;
+        shard.style.height = `${rect.height}px`;
+        shard.style.clipPath = clip;
+        shard.style.webkitClipPath = clip;
+        shard.style.opacity = '0';
+
+        let host = shard;
+        if (isSaleChild) {
+          const saleShell = document.createElement('div');
+          saleShell.className = 'sale';
+          saleShell.style.position = 'absolute';
+          saleShell.style.inset = '0';
+          saleShell.style.width = '100%';
+          saleShell.style.height = '100%';
+          saleShell.style.maxWidth = 'none';
+          saleShell.style.margin = '0';
+          saleShell.style.padding = '0';
+          saleShell.style.transform = 'none';
+          saleShell.style.textAlign = 'center';
+          saleShell.style.pointerEvents = 'none';
+          saleShell.style.userSelect = 'none';
+          shard.appendChild(saleShell);
+          host = saleShell;
+        }
+
+        const clone = element.cloneNode(true);
+        stripStormClone(clone);
+        clone.querySelectorAll('*').forEach(stripStormClone);
+        clone.style.position = 'absolute';
+        clone.style.left = `${rect.width / 2 - element.offsetWidth / 2}px`;
+        clone.style.top = `${rect.height / 2 - element.offsetHeight / 2}px`;
+        clone.style.width = `${element.offsetWidth}px`;
+        clone.style.height = `${element.offsetHeight}px`;
+        clone.style.margin = '0';
+        clone.style.maxWidth = 'none';
+        clone.style.boxSizing = 'border-box';
+        clone.style.transform = 'none';
+        clone.style.pointerEvents = 'none';
+        clone.style.userSelect = 'none';
+        clone.style.animation = 'none';
+        clone.style.transition = 'none';
+        ['--y1', '--y2', '--y3', '--petal', '--bud', '--fscale', '--wmax', '--hmax'].forEach((name) => {
+          const value = style.getPropertyValue(name).trim();
+          if (value) clone.style.setProperty(name, value);
+        });
+        host.appendChild(clone);
+
+        const flight = SHARD_FLIGHT[index];
+        const driftX = flight.x * spreadX;
+        const driftY = flight.y * spreadY;
+        const motion = stormAnimation(shard, [
+          { translate: `${fallX}px ${fallY}px`, rotate: `${spin}deg`, offset: 0 },
+          { translate: `${fallX}px ${fallY}px`, rotate: `${spin}deg`, offset: 0.62 },
+          { translate: `${fallX + driftX * 0.4}px ${fallY + driftY * 0.4}px`, rotate: `${spin + flight.spin * 0.4}deg`, offset: 0.75 },
+          { translate: `${fallX + driftX}px ${fallY + driftY}px`, rotate: `${spin + flight.spin}deg`, offset: 1 },
+        ], { duration, delay, composite: 'replace' });
+        stormAnimation(shard, [
+          { opacity: 0, offset: 0 },
+          { opacity: 0, offset: 0.615 },
+          { opacity: 1, offset: 0.62 },
+          { opacity: 1, offset: 0.7 },
+          { opacity: 0, offset: 1 },
+        ], { duration, delay, composite: 'replace', easing: 'linear' });
+
+        const dropShard = () => {
+          stormShards.delete(shard);
+          shard.remove();
+        };
+        if (motion) {
+          motion.addEventListener('finish', dropShard);
+          motion.addEventListener('cancel', dropShard);
+        }
+        stormShards.add(shard);
+        fragment.appendChild(shard);
+      });
+      document.body.appendChild(fragment);
     }
 
     function phoStorm() {
@@ -2437,14 +2608,16 @@
         ], { duration: 1000, easing: 'linear', iterations: 3 });
       });
       frames.forEach((frame, index) => {
-        quakePiece(frame, {
+        const motion = {
           x: [-64, 48, 72][index],
           y: fall * (0.9 + index * 0.05),
           spin: [-145, 125, -170][index],
           delay: index * 150,
           duration: 3500,
           composite: 'add',
-        });
+        };
+        quakePiece(frame, motion);
+        shatterPiece(frame, motion);
       });
       stormAnimation(document.querySelector('.camera-body'), [
         { translate: '0px 0px', rotate: '0deg', offset: 0 },
@@ -2471,7 +2644,11 @@
         ['.camera-extras', { x: 44, y: fall * 0.42, spin: 14, delay: 320, duration: 3100 }],
         ['.cta', { x: 58, y: fall * 0.62, spin: 24, delay: 600, duration: 3400 }],
         ['.print-count', { x: -34, y: fall * 0.5, spin: -20, delay: 820 }],
-      ].forEach(([selector, options]) => quakePiece(document.querySelector(selector), options));
+      ].forEach(([selector, options]) => {
+        const element = document.querySelector(selector);
+        quakePiece(element, options);
+        if (SHATTER_QUAKE_SELECTORS.has(selector)) shatterPiece(element, options);
+      });
       stormTimer = setTimeout(() => {
         if (run === stormRun) stopStormMotion();
       }, 4700);
