@@ -113,18 +113,27 @@
       height: 18%;
       z-index: 19;
       border-radius: 22px 22px 0 0;
-      background: linear-gradient(#3d2c22, var(--ink));
+      background:
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.06) 1px 2px),
+        linear-gradient(180deg, #57412f 0%, #35261b 30%, #241812 64%, #150e09 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+        0 -2px 6px rgba(0, 0, 0, 0.18);
     }
     .camera-top::after {
       content: "";
       position: absolute;
-      top: 16%;
-      left: 10%;
-      right: 10%;
-      height: 6px;
-      border-radius: 3px;
-      background: #0e0906;
-      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8);
+      top: 14%;
+      left: 9%;
+      right: 9%;
+      height: 8px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #030201 0%, #1b120c 42%, #060403 100%);
+      box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .camera-body {
       position: absolute;
@@ -133,30 +142,61 @@
       right: 0;
       bottom: 0;
       z-index: 20;
-      border-radius: 30px;
-      background: linear-gradient(160deg, #fcf5e8 0%, var(--cam) 45%, var(--cam-shade) 100%);
+      border-radius: 34px 34px 30px 30px;
+      background:
+        linear-gradient(90deg, rgba(122, 92, 62, 0.22) 0%, rgba(122, 92, 62, 0) 8%, rgba(255, 255, 255, 0) 92%, rgba(122, 92, 62, 0.22) 100%),
+        linear-gradient(180deg, #fffdf7 0%, #f9f1e1 18%, #f2e6cf 55%, #e6d3b3 100%);
       box-shadow:
-        0 26px 40px -14px rgba(42, 29, 22, 0.5),
-        inset 0 -7px 0 rgba(0, 0, 0, 0.08),
-        inset 0 2px 0 #fff;
+        0 28px 42px -18px rgba(42, 29, 22, 0.55),
+        0 10px 16px -12px rgba(42, 29, 22, 0.4),
+        inset 0 3px 0 rgba(255, 255, 255, 0.9),
+        inset 0 6px 10px -8px rgba(60, 40, 20, 0.5),
+        inset 0 -12px 20px -14px rgba(96, 70, 46, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+    .camera-body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(120% 55% at 50% -8%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 62%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0) 62%, rgba(120, 88, 56, 0.12) 100%);
+      pointer-events: none;
     }
     .stripe {
       position: absolute;
       left: 0;
       right: 0;
-      top: 44%;
-      height: 12%;
-      background: linear-gradient(var(--red) 0 55%, var(--gold) 55% 100%);
+      top: 58%;
+      height: 11%;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 30%),
+        linear-gradient(180deg,
+          #ae1c28 0 33.4%,
+          #ffffff 33.4% 66.7%,
+          #21468b 66.7% 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+        0 2px 5px rgba(60, 40, 20, 0.18);
     }
     .flash-window {
       position: absolute;
-      top: 9%;
-      left: 7%;
-      width: 17%;
-      height: 22%;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #fff 0%, #e4eaed 40%, #b6c0c6 100%);
-      box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 10px rgba(0, 0, 0, 0.3);
+      top: 12%;
+      right: 9%;
+      width: 15%;
+      height: 20%;
+      border-radius: 9px;
+      background:
+        radial-gradient(80% 70% at 30% 18%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 60%),
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0 4px, rgba(190, 205, 212, 0.32) 4px 8px),
+        linear-gradient(135deg, #fbfdfd 0%, #dbe5e9 45%, #a3b0b7 100%);
+      box-shadow:
+        inset 0 0 0 3px var(--ink),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.55),
+        inset 0 0 12px rgba(0, 0, 0, 0.22),
+        0 2px 5px rgba(60, 40, 20, 0.25);
       transition: box-shadow 0.28s ease, background 0.28s ease;
     }
     .flash-window .burst {
@@ -186,44 +226,77 @@
     .camera-body::after {
       content: "❤";
       position: absolute;
-      left: 9%;
-      top: 35%;
-      font-size: 15px;
+      left: 8%;
+      bottom: 22%;
+      font-size: 14px;
       color: var(--red);
-      opacity: 0.85;
+      opacity: 0.9;
       transform: rotate(-10deg);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
     }
     .viewfinder {
       position: absolute;
-      top: 10%;
-      right: 8%;
-      width: 12%;
-      height: 16%;
-      border-radius: 6px;
-      background: radial-gradient(circle at 35% 35%, #5d6d75, #0b0d0e 70%);
-      box-shadow: inset 0 0 0 3px var(--ink);
+      top: 11%;
+      left: 7%;
+      width: 10%;
+      height: 13%;
+      border-radius: 7px;
+      background: radial-gradient(130% 120% at 28% 18%, #8ba3ad 0%, #455a63 30%, #162126 62%, #05080a 100%);
+      box-shadow:
+        inset 0 0 0 3px var(--ink),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.4),
+        0 2px 5px rgba(60, 40, 20, 0.28);
+    }
+    .viewfinder::after {
+      content: "";
+      position: absolute;
+      top: 14%;
+      left: 14%;
+      width: 42%;
+      height: 26%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      filter: blur(1.5px);
+      transform: rotate(-24deg);
     }
     .lens {
       position: absolute;
-      top: 46%;
-      left: 50%;
-      width: 44%;
+      top: 48%;
+      left: 36%;
+      width: 46%;
       aspect-ratio: 1;
       transform: translate(-50%, -50%);
       display: grid;
       place-items: center;
       border-radius: 50%;
-      background: radial-gradient(circle, #4a3a30 0 58%, #18110c 59% 66%, #3d2e25 67% 74%, #100b07 75% 100%);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+      background: radial-gradient(circle closest-side, #120c08 0 64%, #c9b7a0 65% 69%, #8b7761 70% 73%, #2b1f17 74% 82%, #100b07 83% 100%);
+      box-shadow:
+        0 16px 24px -10px rgba(0, 0, 0, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.4),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.55);
+    }
+    .lens::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 200deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 14%, rgba(0, 0, 0, 0.35) 34%, rgba(255, 255, 255, 0.35) 54%, rgba(0, 0, 0, 0.4) 76%, rgba(255, 255, 255, 0.5) 94%, rgba(255, 255, 255, 0.55));
+      -webkit-mask: radial-gradient(circle closest-side, transparent 0 64%, #000 65% 100%);
+      mask: radial-gradient(circle closest-side, transparent 0 64%, #000 65% 100%);
+      opacity: 0.45;
+      pointer-events: none;
     }
     .lens-glass {
       position: relative;
-      width: 58%;
+      width: 66%;
       aspect-ratio: 1;
       overflow: hidden;
       border-radius: 50%;
-      background: #000;
-      box-shadow: inset 0 0 14px #000;
+      background: radial-gradient(circle at 50% 45%, #101a20 0%, #05080a 55%, #000 100%);
+      box-shadow:
+        inset 0 0 18px #000,
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+        0 0 0 3px rgba(10, 7, 5, 0.9);
     }
     .lens-glass video {
       width: 100%;
@@ -235,14 +308,12 @@
     .lens-glass::after {
       content: "";
       position: absolute;
-      top: 12%;
-      left: 16%;
-      width: 34%;
-      height: 20%;
+      inset: 0;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.35);
-      transform: rotate(-35deg);
-      filter: blur(2px);
+      background:
+        radial-gradient(ellipse 34% 20% at 32% 24%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%),
+        radial-gradient(circle at 70% 76%, rgba(126, 74, 220, 0.22), rgba(126, 74, 220, 0) 50%);
+      pointer-events: none;
     }
     .lens-fallback {
       position: absolute;
@@ -255,34 +326,55 @@
     .lens.no-cam .lens-fallback { display: grid; }
     .shutter {
       position: absolute;
-      left: 8%;
-      bottom: 16%;
+      right: 8%;
+      bottom: 12%;
       width: 13%;
       aspect-ratio: 1;
       padding: 0;
       border: none;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ff4d63, var(--red) 60%, var(--red-dark));
-      box-shadow: 0 5px 0 var(--red-dark), 0 8px 14px rgba(0, 0, 0, 0.3);
+      background: radial-gradient(circle at 34% 26%, #ff8a95 0%, #ec2a45 34%, var(--red) 58%, #a20c25 100%);
+      box-shadow:
+        0 6px 0 var(--red-dark),
+        0 10px 16px rgba(60, 20, 20, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 0.5),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.3);
       cursor: pointer;
       transition: transform 0.08s, box-shadow 0.08s;
       -webkit-tap-highlight-color: transparent;
     }
+    .shutter::before {
+      content: "";
+      position: absolute;
+      inset: 16%;
+      border-radius: 50%;
+      box-shadow:
+        inset 0 2px 3px rgba(0, 0, 0, 0.28),
+        inset 0 -2px 2px rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+    }
     .shutter::after {
       content: "SNAP";
       position: absolute;
-      top: 118%;
+      top: 108%;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 11px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
       color: var(--ink);
-      opacity: 0.7;
+      opacity: 0.6;
     }
-    .shutter:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--red-dark), 0 3px 6px rgba(0, 0, 0, 0.3); }
+    .shutter:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 var(--red-dark),
+        0 4px 8px rgba(60, 20, 20, 0.3),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    }
     .shutter.invite { animation: invite 1.6s ease-out infinite; }
     @keyframes invite {
-      0% { box-shadow: 0 5px 0 var(--red-dark), 0 0 0 0 rgba(200, 16, 46, 0.55); }
-      100% { box-shadow: 0 5px 0 var(--red-dark), 0 0 0 16px rgba(200, 16, 46, 0); }
+      0% { box-shadow: 0 6px 0 var(--red-dark), 0 10px 16px rgba(60, 20, 20, 0.35), 0 0 0 0 rgba(200, 16, 46, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.5), inset 0 -3px 6px rgba(0, 0, 0, 0.3); }
+      100% { box-shadow: 0 6px 0 var(--red-dark), 0 10px 16px rgba(60, 20, 20, 0.35), 0 0 0 16px rgba(200, 16, 46, 0), inset 0 2px 3px rgba(255, 255, 255, 0.5), inset 0 -3px 6px rgba(0, 0, 0, 0.3); }
     }
     .brand {
       position: absolute;
@@ -290,10 +382,12 @@
       bottom: 3%;
       transform: translateX(-50%);
       font-size: clamp(8px, 1.05vw, 11px);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.16em;
       white-space: nowrap;
       line-height: 1;
-      opacity: 0.7;
+      color: #6f5945;
+      opacity: 0.9;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     .cta {
       display: inline-flex;
@@ -837,6 +931,8 @@
         padding: 0 16px 20px;
       }
       .camera { width: min(250px, 58vw); }
+      .shutter::after { display: none; }
+      .camera-body::after { font-size: 11px; bottom: 6%; }
       .hint { margin-bottom: 8px; font-size: 13px; }
       .cta { margin-top: 16px; padding: 10px 20px; font-size: 15px; }
       .sale h1 { font-size: clamp(21px, 5.6vw, 28px); }
