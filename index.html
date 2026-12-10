@@ -70,6 +70,15 @@ button:disabled{cursor:default;opacity:.6}
 .btn-primary{min-height:52px;padding:14px 32px;background:var(--brown);color:var(--paper);border:none;border-radius:4px;font-size:17px;font-weight:600;cursor:pointer;transition:background 140ms}
 .btn-primary:hover:not(:disabled){background:var(--brown-dark)}
 
+.faq{background:var(--paper)}
+.faq-list{width:100%;max-width:760px;display:flex;flex-direction:column;gap:16px}
+.faq-item{background:#FFFFFF;border:2px solid var(--brown);border-radius:6px;box-shadow:0 4px 0 var(--brown)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-size:18px;font-weight:600}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:0 0 auto;font-size:28px;font-weight:400;line-height:1;color:var(--brown);transition:transform 200ms var(--ease)}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--brown);outline-offset:4px;border-radius:4px}
+.faq-item p{margin:0;padding:0 24px 22px;font-size:16px;line-height:1.6;color:var(--wood)}
 .visit{background:var(--page)}
 .visit-grid{display:flex;flex-wrap:wrap;gap:48px;justify-content:center;align-items:center;width:100%;max-width:1040px}
 .visit-info{flex:1 1 340px;max-width:460px;display:flex;flex-direction:column}
@@ -244,6 +253,39 @@ html{scroll-behavior:auto}
 </div>
 <p class="hero-hint">Click the curtain to step inside</p>
 </header>
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+<div class="section-head">
+<p class="eyebrow">Good to know</p>
+<h2 class="display" id="faq-title">Questions, answered</h2>
+</div>
+<div class="faq-list">
+<details class="faq-item" open>
+<summary>Do I need to book?</summary>
+<p>Nope! Just walk in whenever we're open. The curtain is always ready for you.</p>
+</details>
+<details class="faq-item">
+<summary>Can I decorate my strip?</summary>
+<p>Yes! Free stickers are waiting for you at the booth. Want to go all out? Extra supplies are available for a little extra, so make your strip as extra as you are.</p>
+</details>
+<details class="faq-item">
+<summary>How much does it cost?</summary>
+<p>Just €6 a session. Less than a fancy coffee, and way cuter.</p>
+</details>
+<details class="faq-item">
+<summary>Can I print a photo from my phone?</summary>
+<p>Yes! Upload your pic to our machine and print it right there. Your camera roll is full of gems that deserve paper.</p>
+</details>
+<details class="faq-item">
+<summary>Can I pay with cash?</summary>
+<p>Yes, cash is totally fine! Just wave at one of our staff and they'll happily sort you out.</p>
+</details>
+<details class="faq-item">
+<summary>Is there someone to help me?</summary>
+<p>Of course! Our staff is right there and happy to help with payment, printing, or anything else.</p>
+</details>
+</div>
+</section>
 
 <section class="section visit" id="visit" aria-labelledby="visit-title">
 <div class="section-head">
