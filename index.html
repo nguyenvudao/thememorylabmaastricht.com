@@ -92,9 +92,8 @@ button:disabled{cursor:default;opacity:.6}
 .ig-link{display:inline-flex;align-items:center;gap:6px;width:fit-content}
 .address-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .address-link:hover{color:var(--brown)}
-.map-art{display:block}
 .map-card{flex:1 1 360px;max-width:480px;display:flex;flex-direction:column;border:2px solid var(--brown);border-radius:8px;overflow:hidden;box-shadow:0 4px 0 var(--brown);background:var(--paper)}
-.map-card svg{display:block;width:100%;height:auto;aspect-ratio:480/340}
+.map-embed{display:block;width:100%;aspect-ratio:480/340;border:0}
 .map-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-top:2px solid var(--brown);font-size:15px;font-weight:500}
 .map-foot .map-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--brown);color:var(--paper);border-radius:4px;font-weight:600;text-decoration:none;white-space:nowrap}
 .map-foot .map-btn:hover{background:var(--brown-dark);color:var(--paper)}
@@ -314,24 +313,7 @@ html{scroll-behavior:auto}
 </address>
 </div>
 <div class="map-card">
-<a class="map-art" href="https://maps.app.goo.gl/MF2zT5XWhYuKuppJ8" target="_blank" rel="noopener" aria-label="Open Spilstraat 4-D in Google Maps">
-<svg viewBox="0 0 480 340" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Illustrated map with a pin marking the store">
-<rect width="480" height="340" fill="#FEF6E6"/>
-<rect x="300" y="30" width="120" height="80" rx="6" fill="#E3EDD9"/>
-<rect x="40" y="220" width="90" height="70" rx="6" fill="#E3EDD9"/>
-<path d="M-10 170 C120 150 260 190 490 160" stroke="#E4D5BC" stroke-width="22"/>
-<path d="M150 -10 C170 110 140 230 180 350" stroke="#E4D5BC" stroke-width="16"/>
-<path d="M330 -10 L300 350" stroke="#E4D5BC" stroke-width="12"/>
-<path d="M-10 70 L490 100" stroke="#E4D5BC" stroke-width="10"/>
-<path d="M-10 280 C150 270 330 300 490 270" stroke="#E4D5BC" stroke-width="10"/>
-<path d="M-10 170 C120 150 260 190 490 160" stroke="#FEF6E6" stroke-width="2" stroke-dasharray="8 10"/>
-<g transform="translate(236 128)">
-<ellipse cx="0" cy="44" rx="16" ry="5" fill="#2E1D12" opacity="0.18"/>
-<path d="M0 44 C-6 30 -24 18 -24 0 A24 24 0 1 1 24 0 C24 18 6 30 0 44 Z" fill="#672B18" stroke="#2E1D12" stroke-width="2"/>
-<circle cx="0" cy="0" r="9" fill="#FEF6E6"/>
-</g>
-</svg>
-</a>
+<iframe class="map-embed" src="https://www.google.com/maps?q=Spilstraat+4-D,+6211+CP+Maastricht&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Map showing The Memory Lab at Spilstraat 4-D, Maastricht"></iframe>
 <div class="map-foot">
 <a class="address-link" href="https://maps.app.goo.gl/MF2zT5XWhYuKuppJ8" target="_blank" rel="noopener">Spilstraat 4-D, Maastricht</a>
 <a class="map-btn" href="https://maps.app.goo.gl/MF2zT5XWhYuKuppJ8" target="_blank" rel="noopener">Open in Maps</a>
