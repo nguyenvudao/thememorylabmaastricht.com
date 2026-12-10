@@ -67,12 +67,6 @@ button:disabled{cursor:default;opacity:.6}
 
 .section{border-top:2px solid var(--brown);padding:96px 24px;display:flex;flex-direction:column;align-items:center;gap:40px}
 .section-head{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.how{background:var(--paper)}
-.steps{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;width:100%;max-width:1040px}
-.step{flex:1 1 260px;max-width:320px;padding:32px 28px;background:#FFFFFF;border:2px solid var(--brown);border-radius:6px;box-shadow:0 4px 0 var(--brown);display:flex;flex-direction:column;gap:12px}
-.step-n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--brown);color:var(--paper);font-size:18px;font-weight:600}
-.step h3{margin:0;font-size:22px;font-weight:600}
-.step p{margin:0;font-size:16px;line-height:1.5;color:var(--wood)}
 .btn-primary{min-height:52px;padding:14px 32px;background:var(--brown);color:var(--paper);border:none;border-radius:4px;font-size:17px;font-weight:600;cursor:pointer;transition:background 140ms}
 .btn-primary:hover:not(:disabled){background:var(--brown-dark)}
 
@@ -250,19 +244,6 @@ html{scroll-behavior:auto}
 </div>
 <p class="hero-hint">Click the curtain to step inside</p>
 </header>
-
-<section class="section how" aria-labelledby="how-title">
-<div class="section-head">
-<p class="eyebrow">How it works</p>
-<h2 class="display" id="how-title">Three photos, one strip</h2>
-</div>
-<div class="steps">
-<div class="step"><span class="step-n">1</span><h3>Step inside</h3><p>Pull back the curtain and stand in front of the lens.</p></div>
-<div class="step"><span class="step-n">2</span><h3>Strike a pose</h3><p>A short countdown runs before each of the three shots.</p></div>
-<div class="step"><span class="step-n">3</span><h3>Take your strip</h3><p>Your three photos land together on one strip to keep.</p></div>
-</div>
-<button class="btn-primary" id="beg" type="button">Step inside the booth</button>
-</section>
 
 <section class="section visit" id="visit" aria-labelledby="visit-title">
 <div class="section-head">
@@ -506,11 +487,6 @@ Download photo</button>
     later(() => { window.scrollTo(0, 0); setState({ stage: 'inside' }); startCamera(); }, 1400);
   };
 
-  const beg = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    later(enter, 550);
-  };
-
   const leave = () => {
     clearTimers();
     stopCamera();
@@ -695,7 +671,6 @@ Download photo</button>
   };
 
   door.addEventListener('click', enter);
-  el('beg').addEventListener('click', beg);
   el('leave').addEventListener('click', leave);
   el('start').addEventListener('click', start);
   el('make-memory').addEventListener('click', makeMemory);
